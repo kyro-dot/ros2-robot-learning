@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<robot name="simple_arm">
+
+  <!-- 底座 -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.2 0.2 0.05"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- 第一节机械臂 -->
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 0.15"/>
+      <geometry>
+        <box size="0.05 0.05 0.3"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- 第二节机械臂 -->
+  <link name="link2">
+    <visual>
+      <origin xyz="0 0 0.15"/>
+      <geometry>
+        <box size="0.05 0.05 0.3"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- 第一个关节 -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+
+    <limit lower="-1.57"
+           upper="1.57"
+           effort="10"
+           velocity="1"/>
+  </joint>
+
+  <!-- 第二个关节 -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+
+    <axis xyz="0 1 0"/>
+
+    <limit lower="-1.57"
+           upper="1.57"
+           effort="10"
+           velocity="1"/>
+  </joint>
+  <!-- 末端执行器 -->
+  <link name="ee_link"/>
+
+  <joint name="ee_joint" type="fixed">
+    <parent link="link2"/>
+    <child link="ee_link"/>
+
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+  </joint>
+</robot>
